@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>ماجراجویی تقسیم | پایه چهارم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+:root{--navy:#172554;--blue:#2563eb;--cyan:#67e8f9;--gold:#fbbf24;--pink:#fb7185;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(circle at 15% 15%,#334b91 0,#172554 45%,#0b1536 100%);color:#fff;min-height:100vh;padding:16px;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px}
+.wrap{max-width:760px;margin:auto;position:relative}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0 14px}.pill{background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:8px 13px;font-size:13px}
+.hero,.panel{background:linear-gradient(145deg,#ffffff1c,#ffffff0b);border:1px solid #ffffff35;border-radius:26px;box-shadow:0 18px 45px #0004;backdrop-filter:blur(8px)}
+.hero{text-align:center;padding:25px 18px 22px;overflow:hidden;position:relative}.planet{font-size:62px;filter:drop-shadow(0 8px 12px #0005);margin:2px}.hero h1{font-size:clamp(25px,6vw,39px);line-height:1.5;margin:5px 0;color:#fde68a}.hero p{margin:5px auto 16px;line-height:2;color:#e0e7ff;max-width:540px}
+.btn{border:0;border-radius:16px;padding:13px 20px;font:800 16px Vazirmatn;cursor:pointer;transition:.15s;box-shadow:0 5px 0 #0003}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}.primary{background:linear-gradient(135deg,#fcd34d,#f59e0b);color:#422006}.secondary{background:#ffffff20;color:white;border:1px solid #ffffff45;box-shadow:none}
+.panel{padding:20px;margin-top:14px}.hidden{display:none!important}.progressrow{display:flex;justify-content:space-between;font-size:13px;color:#dbeafe;margin-bottom:8px}.bar{height:10px;background:#ffffff20;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#34d399,#a3e635);border-radius:20px;transition:.3s}
+.stage{display:inline-block;background:#7c3aed;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-bottom:10px}
+.story{color:#dbeafe;line-height:2;margin:5px 0 14px}.question{font-size:clamp(23px,6vw,34px);font-weight:900;text-align:center;margin:15px 0;color:#fff}.sub{text-align:center;color:#bfdbfe;font-size:14px;margin-bottom:16px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answer{background:#f8fafc;color:#172554;border:3px solid transparent;border-radius:17px;padding:15px 8px;font:900 23px Vazirmatn;cursor:pointer;min-height:64px}.answer:focus{outline:3px solid var(--gold)}.answer.correct{background:#d1fae5;border-color:#10b981;color:#065f46}.answer.wrong{background:#ffe4e6;border-color:#fb7185;color:#9f1239}
+.feedback{min-height:48px;text-align:center;font-weight:800;line-height:1.8;margin:14px 0 3px}.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px;color:#c7d2fe}.badge{color:#fde68a;font-weight:800}.end{text-align:center}.end .big{font-size:65px}.end h2{color:#fde68a}.end p{line-height:2;color:#dbeafe}
+.teacher{margin:16px 0 4px;text-align:center;color:#c7d2fe;font-size:13px}.map{display:flex;justify-content:center;gap:8px;margin:17px 0}.dot{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff40;font-weight:900}.dot.done{background:#059669;border-color:#6ee7b7}.dot.current{background:#fbbf24;color:#422006;border-color:#fde68a}
+@media(max-width:420px){body{padding:10px}.panel{padding:15px}.answers{gap:8px}.answer{font-size:20px;padding:12px 5px}.hero{padding:20px 13px}}
+</style>
+</head>
+<body><div class="stars"></div><main class="wrap">
+<div class="top"><div class="pill">🚀 مأموریت ریاضی | پایه چهارم</div><div class="pill">⭐ امتیاز: <b id="scoreTop">۰</b></div></div>
+<section class="hero" id="intro">
+<div class="planet">🪐</div><h1>راز سیاره‌ی تقسیم</h1>
+<p>فضانورد کوچولو! سفینه‌ات در مسیر سیاره‌ی گنج‌هاست؛ اما دروازه‌های فضایی قفل شده‌اند. برای باز کردن هر دروازه باید معمای تقسیم سه‌رقمی بر یک‌رقمی را حل کنی!</p>
+<div style="font-size:28px;margin:10px">🛸　🌟　🪐</div>
+<button class="btn primary" onclick="startGame()">شروع ماجراجویی 🚀</button>
+<div class="teacher">طراحی و اجرا: آموزگار زهرا قره چائی</div>
+</section>
+<section class="panel hidden" id="game">
+<div class="progressrow"><span id="levelLabel">مرحله ۱ از ۸</span><span>⭐ <b id="score">۰</b></span></div><div class="bar"><div class="fill" id="fill"></div></div>
+<div class="map" id="map"></div>
+<div style="text-align:center"><span class="stage" id="stage">🛰️ دروازه‌ی اول</span></div>
+<p class="story" id="story"></p>
+<div class="question" id="question"></div><div class="sub">پاسخ درست را انتخاب کن:</div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="tools"><span class="small" id="hint">💡 اگر لازم شد، تقسیم را مرحله‌به‌مرحله در ذهنت انجام بده.</span><button class="btn primary hidden" id="next" onclick="nextQuestion()">مرحله‌ی بعد ←</button></div>
+</section>
+<section class="panel end hidden" id="finish">
+<div class="big">🏆</div><h2>آفرین، قهرمان تقسیم!</h2><p id="resultText"></p><div style="font-size:35px">🌠 🚀 💎</div>
+<button class="btn primary" onclick="restart()">بازی دوباره 🔁</button>
+<div class="teacher">طراحی و اجرا: آموزگار زهرا قره چائی</div>
+</section>
+</main>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const qs=[
+{a:248,b:2,story:'دروازه‌ی اول با یک رمز ساده روشن می‌شود. با حل تقسیم، قفل را باز کن!',name:'دروازه‌ی ماه'},
+{a:369,b:3,story:'نگهبان ماه از تو می‌خواهد ۳۶۹ کریستال را به طور مساوی بین ۳ صندوق تقسیم کنی.',name:'غار کریستال‌ها'},
+{a:484,b:4,story:'چهار ربات منتظرند باتری‌هایشان را مساوی دریافت کنند. جواب را پیدا کن!',name:'ایستگاه ربات‌ها'},
+{a:555,b:5,story:'۵ فضانورد باید ۵۵۵ ستاره‌ی انرژی را به تعداد برابر جمع‌آوری کنند.',name:'دریای ستاره‌ها'},
+{a:672,b:6,story:'شش سفینه برای سفر بعدی سوخت می‌خواهند. سوخت‌ها را مساوی تقسیم کن.',name:'پایگاه فضایی'},
+{a:728,b:7,story:'اژدهای فضایی راه را بسته! با رمز تقسیم ۷۲۸ بر ۷ او را کنار بزن.',name:'پل اژدها'},
+{a:864,b:8,story:'هشت دروازه‌ی کوچک باید سهم یکسانی از انرژی بگیرند.',name:'هزارتوی هشت‌گانه'},
+{a:945,b:9,story:'آخرین مرحله! ۹۴۵ الماس را بین ۹ صندوق مساوی پخش کن تا گنج آزاد شود.',name:'گنجینه‌ی نهایی'}
+];
+let idx=0,score=0,locked=false;
+function startGame(){document.getElementById('intro').classList.add('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('game').classList.remove('hidden');idx=0;score=0;render()}
+function render(){
+locked=false;let q=qs[idx],ans=q.a/q.b;document.getElementById('score').textContent=fa(score);document.getElementById('scoreTop').textContent=fa(score);
+document.getElementById('levelLabel').textContent=`مرحله ${fa(idx+1)} از ${fa(qs.length)}`;document.getElementById('fill').style.width=(idx/qs.length*100)+'%';
+document.getElementById('stage').textContent=['🌙','💎','🤖','⭐','🛸','🐉','🌀','🏆'][idx]+' '+q.name;
+document.getElementById('story').textContent=q.story;document.getElementById('question').textContent=`${fa(q.a)} ÷ ${fa(q.b)} = ؟`;
+document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');
+let vals=[ans,ans+2,ans-3,ans+5].sort(()=>Math.random()-.5);if(idx===0)vals=[124,122,126,120].sort(()=>Math.random()-.5);
+let box=document.getElementById('answers');box.innerHTML='';vals.forEach(v=>{let b=document.createElement('button');b.className='answer';b.textContent=fa(v);b.onclick=()=>choose(b,v,ans);box.appendChild(b)});
+let map=document.getElementById('map');map.innerHTML='';qs.forEach((_,i)=>{let d=document.createElement('div');d.className='dot '+(i<idx?'done':i===idx?'current':'');d.textContent=i<idx?'✓':fa(i+1);map.appendChild(d)});
+}
+function choose(btn,v,ans){if(locked)return;locked=true;let buttons=[...document.querySelectorAll('.answer')];buttons.forEach(b=>b.disabled=true);
+if(v===ans){btn.classList.add('correct');score+=10;document.getElementById('feedback').innerHTML='🌟 آفرین! پاسخ درست است. ۱۰ امتیاز گرفتی!';}
+else{btn.classList.add('wrong');buttons.find(b=>Number(b.textContent.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))===ans)?.classList.add('correct');document.getElementById('feedback').innerHTML=`اشکالی نداره! پاسخ درست <span class="badge">${fa(ans)}</span> بود. برای مرحله‌ی بعد آماده شو!`;}
+document.getElementById('score').textContent=fa(score);document.getElementById('scoreTop').textContent=fa(score);document.getElementById('next').classList.remove('hidden');}
+function nextQuestion(){idx++;if(idx>=qs.length){document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden');document.getElementById('resultText').textContent=`تو همه‌ی دروازه‌ها را پشت سر گذاشتی و ${fa(score)} امتیاز از ${fa(qs.length*10)} امتیاز ممکن به دست آوردی. ${score>=60?'تو یک قهرمان واقعی تقسیم هستی!':'با تمرین بیشتر، دفعه‌ی بعد رکورد تازه‌ای می‌زنی!'}`;document.getElementById('fill').style.width='100%';}else render()}
+function restart(){startGame()}
+</script></body></html>
